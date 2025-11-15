@@ -62,33 +62,36 @@ if __name__ == "__main__":
     class1, class2 = divided_into_classes(data_x, data_y)
     # x_1, y_1 = div_into_x_y(class1)
     # x_2, y_2 = div_into_x_y(class2)
-    class1_teach = class1[:-10]
-    class2_teach = class2[:-10]
-    class1_test = class1[40:]
-    class2_test = class2[40:]
-
+    # class1_teach = class1[:-10]
+    # class2_teach = class2[:-10]
+    # class1_test = class1[40:]
+    # class2_test = class2[40:]
 
 
     x_1, y_1 = div_into_x_y(class1)
     x_2, y_2 = div_into_x_y(class2)
 
-    X_train = data_x#[:-10]
-    y_train = data_y#[:-10]
+    # X_train = data_x
+    # y_train = data_y
+
+    X_train = data_x[:-20]
+    y_train = data_y[:-20]
+    X_test = data_x[-20:]
+    y_test = data_y[-20:]
 
     model = sklearn.svm.SVC(kernel='linear', C=1.0)
     model.fit(X_train, y_train)
+    # y_pred = model.predict(X_train)
+    y_pred = model.predict(X_test)
 
-    y_pred = model.predict(X_train)
-
-    x_limits = [min(x_1 + x_2) - 0.5, max(x_1 + x_2) + 0.5]
-
-    accuracy = (y_train == y_pred).sum() / len(y_train)
-    misclassified = (y_train != y_pred).sum()
+    accuracy = (y_test == y_pred).sum() / len(y_test)
+    misclassified = (y_test != y_pred).sum()
 
     print(f"Точность классификации: {accuracy * 100:.2f}%")
     print(f"Количество ошибок: {misclassified}")
-    print(f"Процент ошибок: {(misclassified / len(y_train)) * 100:.2f}%")
+    print(f"Процент ошибок: {(misclassified / len(y_test)) * 100:.2f}%")
 
+    x_limits = [min(x_1 + x_2) - 0.5, max(x_1 + x_2) + 0.5]
     fig, ax = plt.subplots(figsize=(7.5, 7.5))
     ax.scatter(x_1, y_1, c='blue', marker='^', label='Класс 1', s=50)
     ax.scatter(x_2, y_2, c='red', marker='D', label='Класс -1', s=50)
